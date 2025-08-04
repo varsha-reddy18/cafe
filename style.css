@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ========== HEADER ========== */
+.header {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(90deg, #fff, #fbe4d8);
+  transition: background 0.5s ease;
+}
+.header:hover {
+  background: linear-gradient(90deg, #fbe4d8, #fff);
+}
+
+/* ========== NAVIGATION USING FLEXBOX ========== */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 10px 0;
+  background-color: #f9f9f9;
+  transition: gap 0.3s ease;
+}
+.nav-bar:hover {
+  gap: 25px;
+}
+.nav-bar a {
+  text-decoration: none;
+  color: #8B0000;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+.nav-bar a:hover {
+  color: #A52A2A;
+}
+
+/* ========== MAIN GRID LAYOUT FOR PAGE STRUCTURE ========== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 20px;
+}
+
+/* ========== FLEX LAYOUT FOR IMAGE + TEXT ON HOME PAGE ========== */
+.home-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.home-content p {
+  flex: 1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========== CONTENT FRAME WITH TRANSITION ========== */
+.content-frame {
+  width: 100%;
+  height: 800px;
+  border: none;
+  transition: transform 0.3s ease-in-out;
+}
+.content-frame:hover {
+  transform: scale(1.01);
+}
+
+/* ========== REUSABLE SECTION STYLING ========== */
+section, div, body > h1, body > h2, body > h4, body > p, body > ul {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* ========== HEADINGS ========== */
+h1, h2, h4 {
+  color: #4B3832;
+  margin-top: 0;
+}
+
+/* ========== LISTS ========== */
+ul {
+  list-style-type: square;
+  padding-left: 20px;
+}
+
+/* ========== IMAGES ========== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+/* ========== PARAGRAPH ========== */
+p {
+  line-height: 1.6;
+}
+
+/* ========== IFRAME STYLING ========== */
+iframe {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* ========== TABLE ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background-color: #f2f2f2;
+  color: #4B3832;
+}
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* ========== FORMS ========== */
+form {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  background-color: #8B0000;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #A52A2A;
+}
+/* ===== Animations ===== */
+
+/* Fade-in effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Bounce on hover */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Apply fade-in to headings and sections */
+h1, h2, h4, p, ul, table, form, iframe {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Nav links bounce on hover */
+.nav-bar a:hover {
+  animation: bounce 0.5s;
+}
+
+/* Home content image and paragraph entry */
+.home-content img {
+  animation: slideInLeft 1s ease-in-out;
+}
+.home-content p {
+  animation: slideInRight 1s ease-in-out;
+}
